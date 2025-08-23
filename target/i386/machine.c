@@ -1600,6 +1600,7 @@ static const VMStateDescription vmstate_msr_fred = {
         VMSTATE_UINT64(env.fred_rsp2, X86CPU),
         VMSTATE_UINT64(env.fred_rsp3, X86CPU),
         VMSTATE_UINT64(env.fred_stklvls, X86CPU),
+        VMSTATE_UINT64(env.pl0_ssp, X86CPU),
         VMSTATE_UINT64(env.fred_ssp1, X86CPU),
         VMSTATE_UINT64(env.fred_ssp2, X86CPU),
         VMSTATE_UINT64(env.fred_ssp3, X86CPU),

@@ -4015,6 +4015,11 @@ static int kvm_put_msrs(X86CPU *cpu, int level)
             kvm_msr_entry_add(cpu, MSR_IA32_FRED_SSP2, env->fred_ssp2);
             kvm_msr_entry_add(cpu, MSR_IA32_FRED_SSP3, env->fred_ssp3);
             kvm_msr_entry_add(cpu, MSR_IA32_FRED_CONFIG, env->fred_config);
+
+            if (!((env->features[FEAT_XSAVE_XSS_LO] & XSTATE_CET_U_MASK) &&
+                  (env->features[FEAT_XSAVE_XSS_LO] & XSTATE_CET_S_MASK) &&
+                  (env->features[FEAT_7_0_ECX] & CPUID_7_0_ECX_CET_SHSTK)))
+                kvm_msr_entry_add(cpu, MSR_IA32_FRED_SSP0, env->pl0_ssp);
         }
     }
 #endif
@@ -4519,6 +4524,11 @@ static int kvm_get_msrs(X86CPU *cpu)
             kvm_msr_entry_add(cpu, MSR_IA32_FRED_SSP2, 0);
             kvm_msr_entry_add(cpu, MSR_IA32_FRED_SSP3, 0);
             kvm_msr_entry_add(cpu, MSR_IA32_FRED_CONFIG, 0);
+
+            if (!((env->features[FEAT_XSAVE_XSS_LO] & XSTATE_CET_U_MASK) &&
+                  (env->features[FEAT_XSAVE_XSS_LO] & XSTATE_CET_S_MASK) &&
+                  (env->features[FEAT_7_0_ECX] & CPUID_7_0_ECX_CET_SHSTK)))
+                kvm_msr_entry_add(cpu, MSR_IA32_FRED_SSP0, 0);
         }
     }
 #endif
@@ -4664,7 +4674,7 @@ static int kvm_get_msrs(X86CPU *cpu)
                 kvm_msr_entry_add(cpu, MSR_IA32_PL2_SSP, 0);
                 kvm_msr_entry_add(cpu, MSR_IA32_PL3_SSP, 0);
                 kvm_msr_entry_add(cpu, MSR_IA32_SSP_TBL_ADDR, 0);
-             } else if (env->features[FEAT_7_0_EDX] & CPUID_7_0_EDX_CET_IBT) {
+            } else if (env->features[FEAT_7_0_EDX] & CPUID_7_0_EDX_CET_IBT) {
                 kvm_msr_entry_add(cpu, MSR_IA32_U_CET, 0);
                 kvm_msr_entry_add(cpu, MSR_IA32_S_CET, 0);
             }
